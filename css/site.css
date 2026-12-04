@@ -154,3 +154,21 @@ html[data-mellow-theme="dark"] .m-card{border-color:var(--m-line)}
 .post-body mjx-container[jax="SVG"] { max-width: 100%; }
 .post-body mjx-container[jax="SVG"][display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
 .post-body mjx-container[jax="SVG"] > svg { max-width: none; }
+/* Categories: browse each topic and its article titles in one place. */
+.m-category-summary{color:var(--m-muted);font-size:14px;margin:0 0 24px}
+.m-category-index{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.m-category-index a{display:inline-flex;align-items:center;gap:10px;padding:5px 16px;border:1px solid var(--m-line)!important;border-radius:999px;background:var(--m-soft);color:var(--m-accent)!important;font-size:14px;text-decoration:none}
+.m-category-index span{font-size:12px;color:var(--m-muted)}
+.m-category-group{margin:0 0 22px;padding:22px 24px;border:1px solid var(--m-line);border-radius:18px}
+.m-category-group:last-child{margin-bottom:0}
+.m-category-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--m-line)}
+.m-category-heading h2{margin:0!important;padding:0!important;border:0!important;font-size:21px;scroll-margin-top:130px}
+.m-category-heading h2 a{border-bottom:0!important;color:var(--m-ink)!important}
+.m-category-heading>span{flex-shrink:0;color:var(--m-muted);font-size:12px}
+.m-category-posts{list-style:none!important;margin:0!important;padding:0!important}
+.m-category-posts li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:17px 0;margin:0!important;border-bottom:1px dashed var(--m-line)}
+.m-category-posts li:last-child{border-bottom:0;padding-bottom:0}
+.m-category-posts a{border-bottom:0!important;color:var(--m-ink)!important;line-height:1.6;overflow-wrap:anywhere}
+.m-category-posts a:hover,.m-category-heading h2 a:hover{color:var(--m-accent)!important}
+.m-category-posts time{flex-shrink:0;color:var(--m-muted);font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.m-category-group{padding:18px 16px}.m-category-posts li{flex-direction:column;gap:6px}.m-category-heading h2{scroll-margin-top:150px}}
