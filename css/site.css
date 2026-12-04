@@ -148,3 +148,9 @@ html[data-mellow-theme="dark"] .m-card{border-color:var(--m-line)}
   .m-moments-page .m-community-heading h1{font-size:29px}.m-moments{margin-left:7px;padding-left:20px}.m-moments .m-moment{padding:22px 20px;border-radius:20px}.m-moment::before{left:-29px;top:29px}
   .m-moment-meta{gap:8px}.m-moments-page .m-months button{padding:7px 15px}.m-moment-search{margin-bottom:24px}
 }
+
+
+/* MathJax SVGs inherit the theme color. Long formulas scroll inside the article. */
+.post-body mjx-container[jax="SVG"] { max-width: 100%; }
+.post-body mjx-container[jax="SVG"][display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
+.post-body mjx-container[jax="SVG"] > svg { max-width: none; }
