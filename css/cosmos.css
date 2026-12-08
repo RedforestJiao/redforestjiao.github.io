@@ -1,0 +1,150 @@
+/* Theme backdrops: Milky Way (ESO/S. Brunier, CC BY 4.0),
+ * Light: user-supplied Horseshoe Bend photograph, enhanced with image_gen.
+ * Source: https://www.eso.org/public/images/eso0932a/
+ * The original wallpaper is displayed with CSS cropping and colour overlays. */
+:root {
+  --m-bg: #f7efe3;
+  --m-card: rgba(255, 250, 240, .50);
+  --m-ink: #352c25;
+  --m-muted: #4e4036;
+  --m-line: rgba(108, 73, 43, .18);
+  --m-accent: #84451f;
+  --m-soft: rgba(248, 225, 193, .48);
+  --m-shadow: 0 12px 36px rgba(76, 42, 17, .13);
+  --lg-tint: rgba(255, 249, 236, .50);
+  --lg-edge: rgba(255, 255, 255, .44);
+  --lg-shadow: var(--m-shadow);
+  --lg-button: rgba(255, 253, 246, .25);
+  --cosmos-overlay: rgba(255, 248, 232, .04);
+  --cosmos-wash: linear-gradient(120deg, rgba(255, 241, 215, .08), rgba(255, 250, 240, .03));
+  --cosmos-image: url('/images/horseshoe-bend-enhanced.png');
+  --cosmos-reading: rgba(255, 251, 242, .78);
+  --cosmos-outer-ink: #352c25;
+  --cosmos-outer-shadow: 0 1px 6px rgba(255, 250, 239, .95);
+}
+html[data-mellow-theme="dark"] {
+  --m-bg: #102037;
+  --m-card: rgba(17, 31, 51, .34);
+  --m-ink: #f0f4fc;
+  --m-muted: #c2cede;
+  --m-line: rgba(214, 231, 255, .19);
+  --m-accent: #f0ca87;
+  --m-soft: rgba(168, 196, 236, .12);
+  --m-shadow: 0 12px 36px rgba(0, 5, 18, .23);
+  --lg-tint: rgba(17, 31, 51, .34);
+  --lg-edge: rgba(226, 239, 255, .30);
+  --lg-shadow: var(--m-shadow);
+  --lg-button: rgba(213, 230, 255, .10);
+  --cosmos-overlay: rgba(5, 13, 31, .21);
+  --cosmos-wash: linear-gradient(120deg, rgba(23, 57, 109, .26), rgba(51, 28, 78, .12));
+  --cosmos-image: url('/images/cosmos-milky-way.jpg');
+  --cosmos-reading: rgba(15, 28, 47, .58);
+  --cosmos-outer-ink: #edf3ff;
+  --cosmos-outer-shadow: 0 1px 8px rgba(0, 7, 24, .85);
+}
+body.mellow { isolation: isolate; background: var(--m-bg) !important; }
+/* A fixed layer also works on mobile without background-attachment: fixed. */
+body.mellow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  transform: none;
+  background: linear-gradient(var(--cosmos-overlay), var(--cosmos-overlay)),
+    var(--cosmos-wash),
+    var(--cosmos-image) center / cover no-repeat;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.m-hero { background: none; }
+.m-hero::after { display: none; }
+.m-hero-inner { text-shadow: 0 2px 18px rgba(0, 6, 23, .75); }
+.m-hero h1 { text-shadow: 0 3px 24px rgba(0, 6, 23, .7); }
+html:not([data-mellow-theme="dark"]) .m-hero-inner {
+  padding: 0 20px 36px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 3px rgba(38, 26, 17, .85), 0 3px 18px rgba(38, 26, 17, .7);
+}
+html:not([data-mellow-theme="dark"]) .m-hero :is(h1, p, small) {
+  color: #fffaf2;
+  text-shadow: inherit;
+}
+html:not([data-mellow-theme="dark"]) .m-section-label {
+  padding: 9px 16px;
+  border-radius: 16px;
+  background: rgba(255, 250, 240, .48);
+  backdrop-filter: blur(12px);
+}
+html:not([data-mellow-theme="dark"]) .footer-inner {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 14px 24px;
+  border-radius: 20px;
+  background: rgba(255, 250, 240, .56);
+  backdrop-filter: blur(12px);
+}
+.mellow .header { background: none; }
+.m-card, .mellow .post-block, .mellow .blog-card, .m-photo-card,
+.m-results, .m-note, .m-music-dock > summary, .mellow .back-to-top {
+  background: var(--m-card);
+  border-color: var(--lg-edge);
+  box-shadow: var(--m-shadow), inset 0 1px 0 rgba(255, 255, 255, .19);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+}
+/* Long-form reading keeps extra contrast while the universe remains visible. */
+.mellow .post-block { background: var(--cosmos-reading); }
+.m-card.lg-host {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.m-card.lg-host .lg-surface { background: var(--m-card); }
+.mellow .post-body table, .mellow .post-body table tr { background: transparent; }
+.m-comment-form input, .m-comment-form textarea { background: var(--m-soft); }
+.m-note-card { background: var(--m-card); border-color: var(--lg-edge); backdrop-filter: blur(14px); }
+.m-note-card p, .m-note-card strong { color: var(--m-ink); }
+.m-note-card footer { color: var(--m-muted); }
+.m-section-label, .m-section-label span,
+.mellow .blog-head__title, .mellow .blog-head__sub,
+.m-community-heading h1, .m-community-heading p,
+.m-community-tools, .m-photo-count, .m-moment-count,
+.mellow .footer-inner {
+  color: var(--cosmos-outer-ink);
+  text-shadow: var(--cosmos-outer-shadow);
+}
+.mellow .footer-inner a { color: var(--m-accent); border-bottom-color: currentColor; }
+.m-cosmos-credit { margin: 7px 0 0; font-size: 11px; line-height: 1.8; }
+.m-cosmos-credit-dark { display: none; }
+html[data-mellow-theme="dark"] .m-cosmos-credit-dark { display: inline; }
+html[data-mellow-theme="dark"] .m-cosmos-credit-light { display: none; }
+.m-player-buttons .m-play, .m-primary, .m-days .m-today { color: #fffaf0; }
+html[data-mellow-theme="dark"] :is(.m-player-buttons .m-play, .m-primary, .m-days .m-today) { color: #102037; }
+html:not([data-mellow-theme="dark"]) .lg-glow {
+  background: radial-gradient(220px circle at var(--lg-x, 50%) var(--lg-y, 50%), rgba(255, 255, 246, .55), rgba(255, 234, 195, .15) 44%, transparent 75%);
+}
+@media(max-width:760px) {
+  body.mellow::before { background-position: center, center, 55% center; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  :root { --m-card: #fff9ed; --lg-tint: #fff9ed; --cosmos-reading: #fffbf4; }
+  html[data-mellow-theme="dark"] { --m-card: #142238; --lg-tint: #142238; --cosmos-reading: #142238; }
+  .m-card, .mellow .post-block, .mellow .blog-card, .m-results, .m-note,
+  .m-photo-card, .m-note-card, .m-music-dock > summary, .lg-surface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

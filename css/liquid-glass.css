@@ -1,0 +1,121 @@
+/* Liquid glass enhancement; keeps the site's cream/gold palette.
+ * Inspired by https://github.com/xiaofangstudio/liquid-glass-web.
+ * Refraction maps and integration are implemented specifically for this blog. */
+:root {
+  --lg-tint: rgba(255, 251, 242, .68);
+  --lg-edge: rgba(255, 255, 255, .84);
+  --lg-shadow: 0 8px 28px rgba(89, 68, 37, .10);
+  --lg-button: rgba(255, 251, 240, .54);
+}
+html[data-mellow-theme="dark"] {
+  --lg-tint: rgba(32, 39, 48, .78);
+  --lg-edge: rgba(243, 232, 212, .24);
+  --lg-shadow: 0 8px 32px rgba(0, 0, 0, .24);
+  --lg-button: rgba(222, 211, 189, .08);
+}
+.mellow .header { padding: 12px 18px 0; box-sizing: border-box; }
+.mellow .header-inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 66px;
+  padding: 0 24px;
+  border: 1px solid var(--lg-edge);
+  border-radius: 24px;
+  background: var(--lg-tint);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.mellow .menu { gap: 5px; }
+.mellow .menu .menu-item a {
+  position: relative;
+  border-radius: 999px;
+  padding: 9px 15px !important;
+  transition: background .22s, box-shadow .22s, color .22s;
+}
+.mellow .menu .menu-item a:hover,
+.mellow .menu .menu-item-active a {
+  color: var(--m-accent) !important;
+  background: var(--lg-button);
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 3px 12px rgba(93,68,32,.07);
+}
+.mellow .menu .menu-item-active a::after { display: none !important; }
+.m-search {
+  position: relative;
+  isolation: isolate;
+  background: var(--lg-tint);
+  border-color: var(--lg-edge);
+  border-radius: 25px;
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.m-search:focus-within { outline-color: rgba(183,131,53,.65); }
+/* Only the backdrop is refracted: text and input carets stay sharp. */
+.mellow .header-inner.lg-host, .m-search.lg-host {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lg-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--lg-tint);
+  -webkit-backdrop-filter: var(--lg-filter, blur(18px) saturate(145%));
+  backdrop-filter: var(--lg-filter, blur(18px) saturate(145%));
+}
+.lg-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--lg-edge), inset 1px 0 0 rgba(255,255,255,.25), inset 0 -1px 0 rgba(133,101,54,.15);
+  background: radial-gradient(ellipse at var(--lg-x, 25%) var(--lg-y, 0%), rgba(255,255,255,.24), transparent 68%);
+}
+.m-theme-toggle, .m-nav-grid a, .m-player-buttons button, .m-category-index a {
+  background: var(--lg-button);
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 3px 12px rgba(93,68,32,.06);
+  transition: box-shadow .22s, background .22s;
+}
+.m-theme-toggle:hover, .m-nav-grid a:hover, .m-player-buttons button:hover {
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 0 20px rgba(219,183,112,.22);
+}
+.lg-control { touch-action: manipulation; }
+.lg-glow-host { isolation: isolate; }
+.lg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--lg-x, 50%) var(--lg-y, 50%), rgba(71, 139, 230, .22), rgba(122, 178, 255, .08) 44%, transparent 75%);
+  box-shadow: inset 0 0 0 1px rgba(214, 234, 255, .38);
+  transition: opacity .18s ease;
+}
+html[data-mellow-theme="dark"] .lg-glow {
+  background: radial-gradient(220px circle at var(--lg-x, 50%) var(--lg-y, 50%), rgba(215, 233, 255, .25), rgba(163, 201, 255, .10) 44%, transparent 75%);
+}
+.lg-glow-host[data-glow-active="true"] > .lg-glow { opacity: 1; }
+@media(max-width:760px) {
+  .mellow .header { padding: 8px 10px 0; }
+  .mellow .header-inner { padding: 10px 16px; height: auto; min-height: 68px; border-radius: 22px; gap: 0; }
+  .mellow .site-nav { margin-top: 6px; overflow-x: auto; }
+  .mellow .menu { gap: 2px; justify-content: space-between; }
+  .mellow .menu .menu-item a { padding: 7px 8px !important; font-size: 12px; }
+  .m-hero { margin-top: 122px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lg-control { transition: none !important; }
+  .lg-glow { transition: none; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  :root { --lg-tint: #fffaf2; }
+  html[data-mellow-theme="dark"] { --lg-tint: #252b32; }
+  .lg-surface { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
