@@ -1,5 +1,5 @@
 /* Theme backdrops: Milky Way (ESO/S. Brunier, CC BY 4.0),
- * Light: user-supplied Horseshoe Bend photograph, enhanced with image_gen.
+ * Light: Horseshoe Bend photograph.
  * Source: https://www.eso.org/public/images/eso0932a/
  * The original wallpaper is displayed with CSS cropping and colour overlays. */
 :root {
@@ -127,10 +127,11 @@ html:not([data-mellow-theme="dark"]) .footer-inner {
   text-shadow: var(--cosmos-outer-shadow);
 }
 .mellow .footer-inner a { color: var(--m-accent); border-bottom-color: currentColor; }
-.m-cosmos-credit { margin: 7px 0 0; font-size: 11px; line-height: 1.8; }
+.m-cosmos-credit { display: none; margin: 7px 0 0; font-size: 11px; line-height: 1.8; }
 .m-cosmos-credit-dark { display: none; }
+html[data-mellow-theme="dark"] .m-cosmos-credit { display: block; }
 html[data-mellow-theme="dark"] .m-cosmos-credit-dark { display: inline; }
-html[data-mellow-theme="dark"] .m-cosmos-credit-light { display: none; }
+
 .m-player-buttons .m-play, .m-primary, .m-days .m-today { color: #fffaf0; }
 html[data-mellow-theme="dark"] :is(.m-player-buttons .m-play, .m-primary, .m-days .m-today) { color: #102037; }
 html:not([data-mellow-theme="dark"]) .lg-glow {
